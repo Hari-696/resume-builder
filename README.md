@@ -189,10 +189,6 @@ Manual checks you can perform:
 - Institutional layout inspired by NIT Durgapur requirements. Default logo: `server/assets/nitdgplogo.png`.
 - The LaTeX builder lives in `server/utils/latex.js` and the PDF renderer uses PDFKit (`server/utils/pdf.js`).
 
-References / Sample files provided in the conversation:
-- [1] Resume overview (markdown): https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/100190664/26603530-56a3-417b-a1ff-93ef675b8dbf/resume.md
-- [2] Sample LaTeX reference: https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/100190664/ccdc6313-5478-447b-ac4a-cea044f0f6d6/main.tex
-
 ---
 
 **Start building your professional LaTeX resume with precision and ease!**
