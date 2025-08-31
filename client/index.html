@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compact Resume Builder</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Compact Resume Builder</h1>
+      <p class="sub">Build a LaTeX resume that matches the institutional template.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel" aria-label="Resume form">
+        <nav class="steps" aria-label="Steps">
+          <button data-step="0" class="active">Personal</button>
+          <button data-step="1">Education</button>
+          <button data-step="2">Experience</button>
+          <button data-step="3">Projects</button>
+          <button data-step="4">Skills</button>
+          <button data-step="5">Achievements</button>
+          <button data-step="6">Certifications</button>
+          <button data-step="7">Images</button>
+          <label class="auto-preview">
+            <input type="checkbox" id="auto-pdf" /> Auto PDF preview on step change
+          </label>
+        </nav>
+        <form id="resume-form">
+          <details class="step" data-step="0" open>
+            <summary>Personal</summary>
+            <div class="grid">
+              <label>Full Name <input name="personal.name" required /></label>
+              <label>Branch <input name="personal.branch" /></label>
+              <label>Roll Number <input name="personal.rollNumber" /></label>
+              <label>Gender <input name="personal.gender" /></label>
+              <label>Date of Birth <input name="personal.dob" placeholder="DD/MM/YYYY" data-mask="date" /></label>
+              <label>Category <input name="personal.category" placeholder="Caste"/></label>
+              <label>Email <input name="personal.email" type="email" /></label>
+              <label>Phone <input name="personal.phone" type="tel" inputmode="tel" data-mask="phone91" pattern="^\+91-\d{3}-\d{3}-\d{4}$" title="Enter number as +91-XXX-XXX-XXXX" /></label>
+              <label class="full">Address <input name="personal.address" /></label>
+              <label>LinkedIn <input name="personal.linkedin" placeholder="https://linkedin.com/in/..." /></label>
+              <label>GitHub <input name="personal.github" placeholder="https://github.com/..." /></label>
+            </div>
+          </details>
+
+          <details class="step" data-step="1">
+            <summary>Education</summary>
+            <div class="grid">
+              <label>Degree <input name="education.degree" placeholder="BTech" /></label>
+              <label>Branch <input name="education.branch" placeholder=" Engineering" /></label>
+              <label>Institute <input name="education.institute" placeholder="NIT Durgapur" /></label>
+              <label>Timeline <input name="education.timeline" placeholder="Aug 20XX – Present" /></label>
+            </div>
+            <div class="grid-compact">
+              <div class="row">
+                <div class="row-title">SGPA (Sem 1–8)</div>
+                <div class="row-inputs" data-array="education.sgpaBySem">
+                  <input type="number" min="0" max="10" step="0.01" placeholder="1st" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="2nd" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="3rd" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="4th" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="5th" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="6th" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="7th" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="8th" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="row-title">CGPA (Sem 1–8)</div>
+                <div class="row-inputs" data-array="education.cgpaBySem">
+                  <input type="number" min="0" max="10" step="0.01" placeholder="1st" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="2nd" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="3rd" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="4th" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="5th" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="6th" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="7th" />
+                  <input type="number" min="0" max="10" step="0.01" placeholder="8th" />
+                </div>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Higher Secondary</legend>
+              <div class="grid">
+                <label>Year <input name="education.higherSecondary.year" /></label>
+                <label>Exam <input name="education.higherSecondary.exam" placeholder="Class XII" /></label>
+                <label class="full">Board / Institution <input name="education.higherSecondary.board" /></label>
+                <label>Score <input name="education.higherSecondary.score" placeholder="% or CGPA" /></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Secondary</legend>
+              <div class="grid">
+                <label>Year <input name="education.secondary.year" /></label>
+                <label>Exam <input name="education.secondary.exam" placeholder="Class X" /></label>
+                <label class="full">Board / Institution <input name="education.secondary.board" /></label>
+                <label>Score <input name="education.secondary.score" placeholder="% or CGPA" /></label>
+              </div>
+            </fieldset>
+          </details>
+
+          <details class="step" data-step="2">
+            <summary>Work Experience</summary>
+            <div id="experience-list" class="repeat-list" data-key="experience"></div>
+            <button type="button" class="add" data-add="experience">+ Add Experience</button>
+          </details>
+
+          <details class="step" data-step="3">
+            <summary>Projects</summary>
+            <div id="projects-list" class="repeat-list" data-key="projects"></div>
+            <button type="button" class="add" data-add="projects">+ Add Project</button>
+          </details>
+
+          <details class="step" data-step="4">
+            <summary>Skills</summary>
+            <div class="grid">
+              <label class="full">Programming (comma-separated) <input name="skills.programming" placeholder="Python, C, C++, JavaScript" /></label>
+              <label class="full">Core Competencies <input name="skills.competencies" placeholder="DSA, AI/ML" /></label>
+              <label class="full">AI & Platform Technologies <input name="skills.aiPlatforms" /></label>
+              <label class="full">Frameworks <input name="skills.frameworks" /></label>
+              <label class="full">Tools & Platforms <input name="skills.tools"/></label>
+              <label class="full">Analytical & Interpersonal <input name="skills.soft" /></label>
+              <label class="full">Languages <input name="skills.languages" placeholder="English" /></label>
+            </div>
+          </details>
+
+          <details class="step" data-step="5">
+            <summary>Achievements</summary>
+            <div id="achievements-list" class="repeat-list" data-key="achievements"></div>
+            <button type="button" class="add" data-add="achievements">+ Add Achievement</button>
+          </details>
+
+          <details class="step" data-step="6">
+            <summary>Certifications</summary>
+            <div id="certifications-list" class="repeat-list" data-key="certifications"></div>
+            <button type="button" class="add" data-add="certifications">+ Add Certification</button>
+            <div class="mt-8">
+              <label class="full">Certification Links (comma-separated URLs)
+                <input name="certificationLinks" placeholder="https://... , https://..." />
+              </label>
+            </div>
+          </details>
+
+          <details class="step" data-step="7">
+            <summary>Images</summary>
+            <div class="grid">
+              <div class="drop full" data-field="logo">
+                <div>Institution Logo (PNG/JPG)</div>
+                <input type="file" accept="image/png,image/jpeg" />
+                <img alt="logo preview" hidden />
+              </div>
+              <div class="drop full" data-field="photo">
+                <div>Profile Photo (PNG/JPG)</div>
+                <input type="file" accept="image/png,image/jpeg" />
+                <img alt="photo preview" hidden />
+              </div>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button type="button" id="btn-preview-latex">Preview LaTeX</button>
+            <button type="button" id="btn-preview-pdf">Preview PDF</button>
+            <button type="button" id="btn-download-tex">Download .tex</button>
+            <button type="button" id="btn-download-pdf">Download PDF</button>
+            <button type="reset" class="secondary" id="btn-reset">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel preview-panel" aria-label="Preview">
+        <h2>PDF Preview</h2>
+        <div class="pdf-toolbar">
+          <button type="button" id="btn-open-pdf" class="secondary">Open PDF in new tab</button>
+        </div>
+        <iframe id="pdf-frame" title="PDF preview" class="pdf"></iframe>
+        <h2>LaTeX Preview</h2>
+        <pre id="latex-preview" class="code"></pre>
+      </section>
+    </main>
+
+    <template id="tpl-experience">
+      <fieldset class="repeat-item">
+        <legend>Experience</legend>
+        <div class="grid">
+          <label>Title <input data-name="title" /></label>
+          <label>Organization <input data-name="org" /></label>
+          <label>Org URL <input data-name="orgUrl" placeholder="https://..." /></label>
+          <label>Start <input data-name="start" /></label>
+          <label>End <input data-name="end" /></label>
+          <label class="full">Bullet points (one per line)
+            <textarea data-name="items" rows="4" placeholder="What you did..."></textarea>
+          </label>
+        </div>
+        <button type="button" class="remove">Remove</button>
+      </fieldset>
+    </template>
+
+    <template id="tpl-projects">
+      <fieldset class="repeat-item">
+        <legend>Project</legend>
+        <div class="grid">
+          <label>Name <input data-name="name" /></label>
+          <label>Tech <input data-name="tech" /></label>
+          <label>Repo URL <input data-name="repo" placeholder="https://github.com/..." /></label>
+          <label class="full">Bullet points (one per line)
+            <textarea data-name="items" rows="4" placeholder="What it does..."></textarea>
+          </label>
+        </div>
+        <button type="button" class="remove">Remove</button>
+      </fieldset>
+    </template>
+
+    <template id="tpl-achievements">
+      <fieldset class="repeat-item">
+        <legend>Achievement</legend>
+        <div class="grid">
+          <label class="full">Text <input data-name="text" /></label>
+        </div>
+        <button type="button" class="remove">Remove</button>
+      </fieldset>
+    </template>
+
+    <template id="tpl-certifications">
+      <fieldset class="repeat-item">
+        <legend>Certification</legend>
+        <div class="grid">
+          <label class="full">Text <input data-name="text" /></label>
+        </div>
+        <button type="button" class="remove">Remove</button>
+      </fieldset>
+    </template>
+
+    <script defer src="/app.js"></script>
+  </body>
+</html>
+
